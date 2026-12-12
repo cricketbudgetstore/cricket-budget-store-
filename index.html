@@ -1,0 +1,345 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cricket Budget Store | Gear Up. Play Big.</title>
+<meta name="description" content="Cricket Budget Store — discover cricket bats, balls, gloves and accessories. Visit our Instagram page for the latest products and updates.">
+<meta name="keywords" content="Cricket Budget Store, cricket gear, cricket bats, cricket accessories, cricket store">
+<meta name="theme-color" content="#071522">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#071522;
+  --panel:#102638;
+  --lime:#c7f36b;
+  --white:#f7faf4;
+  --muted:#a9bac6;
+  --line:#294255;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;background:var(--bg);color:var(--white);
+ font-family:"DM Sans",Arial,sans-serif;overflow-x:hidden
+}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1160px,90%);margin:auto}
+
+header{
+ height:82px;display:flex;align-items:center;
+ justify-content:space-between;position:relative;z-index:3
+}
+.brand{
+ display:flex;align-items:center;gap:11px;
+ font-weight:900;letter-spacing:.5px;font-size:14px
+}
+.logo{
+ width:43px;height:43px;border-radius:13px;
+ background:var(--lime);color:#10202b;
+ display:grid;place-items:center;font-size:24px;
+ box-shadow:0 7px 24px #c7f36b30
+}
+.brand small{
+ display:block;font-size:9px;letter-spacing:2.8px;
+ color:var(--muted);margin-top:3px
+}
+.nav{display:flex;gap:28px;align-items:center;font-size:13px;color:#c5d0d8}
+.nav a:hover{color:var(--lime)}
+.nav .navbtn{
+ background:var(--lime);color:#101d29;
+ padding:12px 17px;border-radius:7px;font-weight:800
+}
+
+.hero{
+ min-height:650px;display:grid;grid-template-columns:1fr 1fr;
+ align-items:center;gap:20px;padding:40px 0 65px;position:relative
+}
+.hero:before{
+ content:"";position:absolute;width:550px;height:550px;
+ border-radius:50%;background:#8bcf4520;
+ filter:blur(95px);right:2%;top:2%;pointer-events:none
+}
+.kicker{
+ display:inline-flex;align-items:center;gap:9px;color:var(--lime);
+ font-size:11px;letter-spacing:3px;font-weight:800;text-transform:uppercase
+}
+.kicker:before{content:"";width:28px;height:2px;background:var(--lime)}
+h1{
+ font-family:"Barlow Condensed",Impact,sans-serif;
+ font-size:clamp(66px,8vw,112px);line-height:.83;
+ letter-spacing:-1px;text-transform:uppercase;
+ margin:23px 0 20px;max-width:600px
+}
+h1 span{color:var(--lime);display:block}
+.lead{font-size:16px;line-height:1.8;color:var(--muted);max-width:470px}
+.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+.btn{
+ padding:15px 21px;border-radius:7px;font-weight:800;
+ font-size:13px;display:inline-flex;align-items:center;
+ gap:9px;transition:.2s
+}
+.btn:hover{transform:translateY(-3px)}
+.primary{background:var(--lime);color:#101d29;box-shadow:0 10px 30px #c7f36b25}
+.outline{border:1px solid #587083;color:var(--white)}
+.proof{
+ display:flex;gap:25px;margin-top:42px;padding-top:22px;
+ border-top:1px solid var(--line);max-width:430px
+}
+.proof strong{
+ font-family:"Barlow Condensed";font-size:25px;
+ color:var(--lime);display:block
+}
+.proof span{
+ font-size:10px;letter-spacing:1px;color:var(--muted);
+ text-transform:uppercase
+}
+
+/* Cricket stadium illustration */
+.visual{
+ height:510px;position:relative;display:grid;
+ place-items:center;z-index:1
+}
+.stadium{
+ position:absolute;inset:4% 0 3%;
+ border-radius:48% 48% 18px 18px/42% 42% 18px 18px;
+ background:radial-gradient(ellipse at 50% 88%,#437b3c 0%,#23553b 23%,#102c36 54%,#0a1a29 75%);
+ border:1px solid #345044;overflow:hidden;
+ box-shadow:0 25px 75px #0008
+}
+.stadium:before{
+ content:"";position:absolute;inset:8% 7% 17%;
+ border:2px solid #d4f2a833;border-radius:50%;
+ transform:perspective(400px) rotateX(63deg) scale(1.2)
+}
+.stadium:after{
+ content:"";position:absolute;left:0;right:0;bottom:0;
+ height:35%;background:repeating-linear-gradient(90deg,#ffffff08 0 2px,transparent 2px 17px);
+ opacity:.5
+}
+.lights{
+ position:absolute;top:12%;left:9%;right:9%;
+ display:flex;justify-content:space-between
+}
+.lights i{
+ width:75px;height:75px;border-radius:50%;
+ background:#efffc9;filter:blur(23px);opacity:.5
+}
+.pitch{
+ position:absolute;bottom:12%;left:39%;width:22%;height:43%;
+ background:linear-gradient(90deg,#b59a61,#e1c88e,#a78d58);
+ clip-path:polygon(23% 0,77% 0,100% 100%,0 100%);opacity:.8
+}
+.stumps{
+ position:absolute;bottom:19%;left:48%;height:45px;
+ display:flex;gap:7px;z-index:1
+}
+.stumps i{
+ width:4px;height:45px;background:#f6e8c3;
+ border-radius:3px;box-shadow:0 0 9px #fff8
+}
+.ball{
+ position:absolute;width:150px;height:150px;left:17%;top:29%;
+ border-radius:50%;
+ background:radial-gradient(circle at 32% 25%,#ffb1a0,#d73537 47%,#811b29 100%);
+ box-shadow:inset -15px -18px 25px #400d1d80,0 25px 50px #0009;
+ z-index:2;transform:rotate(-24deg)
+}
+.ball:before,.ball:after{
+ content:"";position:absolute;left:48%;top:8%;
+ height:84%;width:2px;border-left:2px dashed #ffe3d2;
+ transform:rotate(22deg);border-radius:50%
+}
+.ball:after{left:53%;opacity:.65}
+.bat{
+ position:absolute;width:55px;height:280px;right:17%;top:22%;
+ z-index:2;transform:rotate(27deg);
+ filter:drop-shadow(14px 18px 12px #0008)
+}
+.bat:before{
+ content:"";position:absolute;left:12px;top:0;
+ width:31px;height:205px;border-radius:45% 45% 12px 12px;
+ background:linear-gradient(90deg,#9c622c,#f0c17a 48%,#a96a32);
+ border:2px solid #f2d39a
+}
+.bat:after{
+ content:"";position:absolute;left:20px;top:192px;
+ width:15px;height:85px;border-radius:6px;
+ background:repeating-linear-gradient(0deg,#d9dce0 0 5px,#59616b 5px 8px)
+}
+.sticker{
+ position:absolute;z-index:2;padding:12px 15px;
+ border:1px solid #66806a;background:#0c2434dd;
+ backdrop-filter:blur(8px);border-radius:9px;
+ font-size:11px;font-weight:800;letter-spacing:1px;
+ box-shadow:0 12px 30px #0006
+}
+.s1{right:0;top:16%;color:var(--lime)}
+.s2{left:0;bottom:13%;color:#fff}
+
+.ticker{
+ background:var(--lime);color:#10202b;padding:15px 0;
+ text-align:center;font-family:"Barlow Condensed";
+ font-size:22px;font-weight:900;letter-spacing:3px;text-transform:uppercase
+}
+.section{padding:82px 0}
+.section-head{text-align:center}
+.section-head .kicker{justify-content:center}
+.section h2{
+ font:800 52px/1 "Barlow Condensed";
+ text-transform:uppercase;margin:15px 0
+}
+.section-intro{
+ color:var(--muted);max-width:620px;margin:0 auto;
+ line-height:1.7;font-size:14px
+}
+.cards{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:17px;margin-top:38px
+}
+.card{
+ background:linear-gradient(145deg,#142f42,#0d2232);
+ border:1px solid var(--line);border-radius:13px;
+ padding:25px;min-height:190px;transition:.2s
+}
+.card:hover{transform:translateY(-5px);border-color:#9dc95c}
+.card-icon{font-size:30px}
+.card h3{font-size:17px;margin:16px 0 7px}
+.card p{font-size:13px;line-height:1.7;color:var(--muted);margin:0}
+.cta{
+ margin:5px auto 75px;padding:55px 25px;text-align:center;
+ border-radius:17px;border:1px solid #395268;
+ background:radial-gradient(ellipse at 50% 0%,#254b43,#102638 65%);
+ position:relative;overflow:hidden
+}
+.cta h2{
+ font:800 48px/1 "Barlow Condensed";
+ text-transform:uppercase;margin:15px 0
+}
+.cta p{color:var(--muted);font-size:14px;margin:0 auto 25px}
+footer{
+ border-top:1px solid var(--line);padding:24px 0;
+ color:#91a4b2;font-size:11px;display:flex;
+ justify-content:space-between;gap:15px;flex-wrap:wrap
+}
+@media(max-width:760px){
+ header{height:72px}
+ .nav a:not(.navbtn){display:none}
+ .hero{grid-template-columns:1fr;padding:55px 0 40px;gap:0}
+ .visual{height:390px;margin-top:15px}
+ .stadium{inset:3% 2% 4%}
+ .ball{width:115px;height:115px}
+ .bat{transform:scale(.8) rotate(27deg);right:13%;top:20%}
+ .s1{right:0;top:12%}
+ .s2{left:0;bottom:10%}
+ .proof{margin-top:30px}
+ .cards{grid-template-columns:1fr}
+ .section{padding:62px 0}
+ .section h2{font-size:43px}
+ .cta{padding:40px 18px}
+ .cta h2{font-size:40px}
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+<header>
+<a class="brand" href="#">
+<span class="logo">🏏</span>
+<span>CRICKET BUDGET STORE<small>GEAR UP • PLAY BIG</small></span>
+</a>
+<nav class="nav">
+<a href="#gear">Explore</a>
+<a href="#about">About</a>
+<a class="navbtn" href="https://www.instagram.com/cricketbudgetstore/" target="_blank" rel="noopener">Instagram ↗</a>
+</nav>
+</header>
+
+<main>
+<section class="hero">
+<div>
+<div class="kicker">For every cricket lover</div>
+<h1>Own the <span>game.</span></h1>
+<p class="lead">
+Big cricket dreams don't need a big budget.
+Discover cricket gear, accessories and updates from
+Cricket Budget Store — all just a tap away.
+</p>
+<div class="actions">
+<a class="btn primary" href="https://www.instagram.com/cricketbudgetstore/" target="_blank" rel="noopener">Explore our Instagram ↗</a>
+<a class="btn outline" href="#gear">Discover more ↓</a>
+</div>
+<div class="proof">
+<div><strong>🏏</strong><span>Cricket essentials</span></div>
+<div><strong>₹</strong><span>Budget-minded finds</span></div>
+<div><strong>01</strong><span>Easy Instagram access</span></div>
+</div>
+</div>
+
+<div class="visual" aria-label="Illustration of a cricket stadium, bat and ball">
+<div class="stadium">
+<div class="lights"><i></i><i></i></div>
+<div class="pitch"></div>
+<div class="stumps"><i></i><i></i><i></i></div>
+</div>
+<div class="ball"></div>
+<div class="bat"></div>
+<div class="sticker s1">MATCH-DAY READY ⚡</div>
+<div class="sticker s2">PLAY WITH PASSION.</div>
+</div>
+</section>
+</main>
+</div>
+
+<div class="ticker">YOUR GAME • YOUR GEAR • YOUR BUDGET</div>
+
+<section class="section wrap" id="gear">
+<div class="section-head">
+<div class="kicker">Welcome to the store</div>
+<h2>Built for the love of cricket</h2>
+<p class="section-intro">
+From practice sessions to match day, explore cricket essentials
+and product updates shared by Cricket Budget Store.
+</p>
+</div>
+
+<div class="cards">
+<article class="card">
+<div class="card-icon">🏏</div>
+<h3>Cricket Equipment</h3>
+<p>Explore bats, balls and other cricket equipment featured on our Instagram page.</p>
+</article>
+<article class="card">
+<div class="card-icon">🧤</div>
+<h3>Accessories</h3>
+<p>Check out cricket accessories and useful gear for your game.</p>
+</article>
+<article class="card">
+<div class="card-icon">💚</div>
+<h3>Budget-minded picks</h3>
+<p>Follow our page for product updates and options for cricket lovers.</p>
+</article>
+</div>
+</section>
+
+<section class="wrap" id="about">
+<div class="cta">
+<div class="kicker">Don't miss the next update</div>
+<h2>Ready to step up your game?</h2>
+<p>Visit Cricket Budget Store on Instagram and explore what's new.</p>
+<a class="btn primary" href="https://www.instagram.com/cricketbudgetstore/" target="_blank" rel="noopener">Visit @cricketbudgetstore ↗</a>
+</div>
+</section>
+
+<footer class="wrap">
+<span>© 2026 Cricket Budget Store. All rights reserved.</span>
+<span><a href="https://www.instagram.com/cricketbudgetstore/" target="_blank" rel="noopener">Instagram @cricketbudgetstore ↗</a></span>
+</footer>
+</body>
+</html>
